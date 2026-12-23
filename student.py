@@ -1,60 +1,55 @@
 class Student:
-    def __init__(self):
-        # Name validation
-        while True:
-            self.name = input("Enter Student's name: ").title().strip()
-
-            if self.name:
-                break
-            else:
-                print("Name cannot be empty. Try again.")
-        # USN validation
-        while True:
-            self.usn = input("Enter Student's USN: ").upper().strip()
-
-            if self.usn:
-                break
-            else:
-                print("USN cannot be empty. Try again.")
-        # Age validation
-        while True:
-            try:
-                self.age = int(input("Enter Student's age: "))
-
-                if self.age > 0:
+    def __init__(self,data = None):
+        if data not in None:
+            self.name = data["name"]
+            self.usn = data["usn"]
+            self.age = data["age"]
+            self.branch = data["branch"]
+            self.sem = data["sem"]
+            self.email = data["email"]
+        else:
+            while True:
+                self.name = input("Enter Student's name: ").title().strip()
+                if self.name:
                     break
                 else:
-                    print("Age must be greater than zero.")
-            except ValueError:
-                print("Please enter a valid number.")
-        # Branch validation
-        while True:
-            self.branch = input("Enter Student's Branch: ").upper().strip()
-
-            if self.branch:
-                break
-            else:
-                print("Branch cannot be empty. Try again.")
-        # Semester validation
-        while True:
-            try:
-                self.sem = int(input("Enter Semester: "))
-
-                if 1 <= self.sem <= 8:
+                    print("Name cannot be empty. Try again.")
+            while True:
+                self.usn = input("Enter Student's USN: ").upper().strip()
+                if self.usn:
                     break
                 else:
-                    print("Semester must be between 1 and 8.")
-
-            except ValueError:
-                print("Please enter a valid number.")
-        # Email validation
-        while True:
-            self.email = input("Enter Student's Email: ").strip()
-
-            if self.email and "@" in self.email and "." in self.email:
-                break
-            else:
-                print("Please enter a valid email.")
+                    print("USN cannot be empty. Try again.")
+            while True:
+                try:
+                    self.age = int(input("Enter Student's age: "))
+                    if self.age > 0:
+                        break
+                    else:
+                        print("Age must be greater than zero.")
+                except ValueError:
+                    print("Please enter a valid number.")
+            while True:
+                self.branch = input("Enter Student's Branch: ").upper().strip()
+                if self.branch:
+                    break
+                else:
+                    print("Branch cannot be empty. Try again.")
+            while True:
+                try:
+                    self.sem = int(input("Enter Semester: "))
+                    if 1 <= self.sem <= 8:
+                        break
+                    else:
+                        print("Semester must be between 1 and 8.")
+                except ValueError:
+                    print("Please enter a valid number.")
+            while True:
+                self.email = input("Enter Student's Email: ").strip()
+                if self.email and "@" in self.email and "." in self.email:
+                    break
+                else:
+                    print("Please enter a valid email.")
     def display(self):
         print("\n---------- STUDENT DETAILS ----------")
         print("Name:", self.name)

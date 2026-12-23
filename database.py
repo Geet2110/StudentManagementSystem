@@ -23,7 +23,8 @@ class Database:
             with open(self.file_path,"w") as file:
                 student_data = json.load(file)
                 for data in student_data:
-                    student = Student()
+                    student = Student(data)
+                    students.append(student)
                     student.name = data["name"]
                     student.usn = data["usn"]
                     student.age = data["age"]
