@@ -1,12 +1,10 @@
 [
     {
-        "Name": "Rahul",
-        "Age": 19,
-        "Branch": "CSE"
-    },
-    {
-        "Name": "Rahul",
-        "Age": 19,
-        "Branch": "CSE"
+        "name": "Sahaj Singh",
+        "usn": "1WA26CS267",
+        "age": 21,
+        "branch": "CSE",
+        "sem": 1,
+        "email": "sahaj@gmail.com"
     }
 ]

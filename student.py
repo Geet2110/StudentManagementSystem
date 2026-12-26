@@ -1,6 +1,6 @@
 class Student:
     def __init__(self,data = None):
-        if data not in None:
+        if data is not None:
             self.name = data["name"]
             self.usn = data["usn"]
             self.age = data["age"]
@@ -106,7 +106,7 @@ class Student:
 
                     if not usn:
                         print("USN cannot be empty.")
-                    elif usn in existing_usns:
+                    elif usn in [s.strip().upper() for s in existing_usns]:
                         print("This USN already belongs to another student.")
                     else:
                         self.usn = usn
